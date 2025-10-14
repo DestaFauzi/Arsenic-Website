@@ -117,16 +117,25 @@
         }
 
         /* Dropdown Solusi */
-        .dropdown { position: relative; }
+        .dropdown {
+            position: relative;
+        }
+
         .dropdown-toggle::after {
             content: "";
             position: absolute;
-            left: 0; bottom: -6px;
-            width: 0; height: 2px;
+            left: 0;
+            bottom: -6px;
+            width: 0;
+            height: 2px;
             background: var(--green);
             transition: width 0.15s ease;
         }
-        .dropdown:hover .dropdown-toggle::after { width: 100%; }
+
+        .dropdown:hover .dropdown-toggle::after {
+            width: 100%;
+        }
+
         .dropdown-menu {
             position: absolute;
             top: calc(100% + 12px);
@@ -142,19 +151,35 @@
             box-shadow: var(--shadow);
             z-index: 50;
         }
-        .dropdown:hover .dropdown-menu { display: grid; }
-        .dropdown-group .group-title {
-            font-weight: 600; font-size: 13px; color: #6b7280; margin-bottom: 6px;
+
+        .dropdown:hover .dropdown-menu {
+            display: grid;
         }
+
+        .dropdown-group .group-title {
+            font-weight: 600;
+            font-size: 13px;
+            color: #6b7280;
+            margin-bottom: 6px;
+        }
+
         .dropdown-menu a {
-            color: #374151; font-size: 14px; padding: 6px 8px; border-radius: 8px;
+            color: #374151;
+            font-size: 14px;
+            padding: 6px 8px;
+            border-radius: 8px;
             transition: background 0.15s ease, color 0.15s ease;
             display: inline-block;
         }
-        .dropdown-menu a:hover { background: #f3f4f6; color: #111827; }
+
+        .dropdown-menu a:hover {
+            background: #f3f4f6;
+            color: #111827;
+        }
         }
 
-        .actions { /* tombol di kanan header */
+        .actions {
+            /* tombol di kanan header */
             display: inline-flex;
             align-items: center;
             gap: 10px;
@@ -197,10 +222,12 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            overflow: hidden; /* clip image & overlay */
+            overflow: hidden;
+            /* clip image & overlay */
             border-bottom-left-radius: 20px;
             border-bottom-right-radius: 20px;
-            box-shadow: 0 20px 40px rgba(25, 212, 138, 0.18); /* soft green shadow */
+            box-shadow: 0 20px 40px rgba(25, 212, 138, 0.18);
+            /* soft green shadow */
         }
 
         .hero-image {
@@ -240,7 +267,8 @@
         }
 
         .hero-cta {
-            margin-top: 24px; /* mengikuti posisi pada desain */
+            margin-top: 24px;
+            /* mengikuti posisi pada desain */
         }
 
         .btn-primary {
@@ -257,7 +285,8 @@
             background: #fff;
             color: var(--green);
             border: 1px solid var(--green);
-            border-radius: 999px; /* bentuk pill */
+            border-radius: 999px;
+            /* bentuk pill */
             box-shadow: 0 8px 18px rgba(25, 212, 138, 0.25);
         }
 
@@ -307,8 +336,10 @@
             padding-bottom: 8px;
             scroll-snap-type: x mandatory;
             -webkit-overflow-scrolling: touch;
-            -ms-overflow-style: none; /* IE/Edge */
-            scrollbar-width: none;    /* Firefox */
+            -ms-overflow-style: none;
+            /* IE/Edge */
+            scrollbar-width: none;
+            /* Firefox */
             cursor: grab;
             user-select: none;
         }
@@ -423,12 +454,24 @@
         }
 
         .step {
+            position: relative;
             border: 1px solid #eef2f7;
-            border-radius: var(--radius);
+            border-radius: 16px;
             padding: 16px;
             text-align: left;
             background: #fff;
-            box-shadow: var(--shadow);
+            box-shadow: 0 12px 26px rgba(17,24,39,0.10);
+            overflow: hidden;
+            /* bentuk elegan: potongan kecil di sudut kiri bawah */
+            clip-path: polygon(0 0, 100% 0, 100% 100%, 18px 100%, 0 calc(100% - 18px));
+        }
+        .step::after {
+            content: "";
+            position: absolute;
+            bottom: -20px; right: -20px;
+            width: 120px; height: 120px;
+            background: radial-gradient(40px 40px at 80px 80px, rgba(25,212,138,0.14), rgba(25,212,138,0) 60%);
+            pointer-events: none;
         }
 
         .step>div:first-child {
@@ -489,7 +532,8 @@
             overflow: hidden;
         }
 
-        .cta::before { /* aksen hijau sedikit lebih kuat */
+        .cta::before {
+            /* aksen hijau sedikit lebih kuat */
             content: "";
             position: absolute;
             inset: 0;
@@ -507,7 +551,8 @@
             color: #4b5563;
         }
 
-        .cta .btn-primary { /* tombol putih-hijau dengan hover */
+        .cta .btn-primary {
+            /* tombol putih-hijau dengan hover */
             background: #fff;
             color: var(--green);
             border: 1px solid var(--green);
@@ -685,13 +730,28 @@
             grid-template-columns: repeat(4, 1fr);
             gap: 18px;
         }
+
         .why-card {
+            position: relative;
             background: #fff;
             border: 1px solid #eef2f7;
             border-radius: 16px;
             padding: 18px;
-            box-shadow: 0 10px 24px rgba(17, 24, 39, 0.08);
+            box-shadow: 0 14px 30px rgba(17, 24, 39, 0.10);
+            overflow: hidden;
+            /* bentuk unik: sudut kanan atas terpotong halus */
+            clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 0 100%);
         }
+        .why-card::before {
+            content: "";
+            position: absolute;
+            top: -28px; left: -28px;
+            width: 140px; height: 140px;
+            border-radius: 50%;
+            background: radial-gradient(56px 56px at 56px 56px, rgba(25,212,138,0.18), rgba(25,212,138,0) 60%);
+            pointer-events: none;
+        }
+
         .why-icon {
             display: inline-flex;
             width: 44px;
@@ -702,14 +762,28 @@
             background: rgba(25, 212, 138, 0.14);
             color: var(--green);
         }
-        .why-title { font-weight: 600; margin-top: 12px; }
-        .why-text { font-size: 13px; color: #6b7280; margin-top: 6px; }
+
+        .why-title {
+            font-weight: 600;
+            margin-top: 12px;
+        }
+
+        .why-text {
+            font-size: 13px;
+            color: #6b7280;
+            margin-top: 6px;
+        }
 
         @media (max-width: 1024px) {
-            .why-grid { grid-template-columns: repeat(2, 1fr); }
+            .why-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
         }
+
         @media (max-width: 640px) {
-            .why-grid { grid-template-columns: 1fr; }
+            .why-grid {
+                grid-template-columns: 1fr;
+            }
         }
 
         /* Responsive */
@@ -785,7 +859,8 @@
                     <h2 class="section-title" style="margin-bottom:12px;">Tentang Kami</h2>
                     <p class="muted">Arsenic Project berfokus pada solusi digital terukur untuk membantu bisnis
                         bertransformasi secara efisien dan berkelanjutan. Kami menggabungkan praktik terbaik
-                        engineering dengan insight bisnis untuk menghadirkan produk modular yang mudah diintegrasikan.</p>
+                        engineering dengan insight bisnis untuk menghadirkan produk modular yang mudah diintegrasikan.
+                    </p>
                 </div>
             </div>
         </section>
@@ -882,7 +957,8 @@
                         <li>Dashboard eksekutif & KPI lintas departemen</li>
                     </ul>
                     <div class="solution-cta">
-                        <a class="btn btn-primary" href="https://wa.me/6285931415505" target="_blank" rel="noopener">Konsultasi</a>
+                        <a class="btn btn-primary" href="https://wa.me/6285931415505" target="_blank"
+                            rel="noopener">Konsultasi</a>
                     </div>
                 </div>
             </div>
@@ -896,7 +972,7 @@
             </div>
         </section> --}}
 
-        
+
 
         <!-- Alur Kerja -->
         <section class="section" id="alur-kerja">
@@ -927,27 +1003,31 @@
 
         <!-- Mengapa Harus Arsenic Project -->
         <section class="section" id="mengapa">
-            <h2 class="section-title">Mengapa Harus Arsenic Project?</h2>
+            <h2 class="section-title">Mengapa harus Arsenic Project?</h2>
             <div class="container why-grid">
                 <div class="why-card">
                     <div class="why-icon">⚙️</div>
                     <div class="why-title">Scalable Infrastructure</div>
-                    <p class="why-text">Arsitektur modular yang tumbuh seiring bisnis Anda — tanpa migrasi yang menyulitkan, cukup tambah kapabilitas saat dibutuhkan.</p>
+                    <p class="why-text">Arsitektur modular yang tumbuh seiring bisnis Anda tanpa migrasi yang
+                        menyulitkan, cukup tambah kapabilitas saat dibutuhkan.</p>
                 </div>
                 <div class="why-card">
                     <div class="why-icon">👥</div>
                     <div class="why-title">Unlimited User</div>
-                    <p class="why-text">Model lisensi fleksibel untuk tim lintas departemen. Akses tanpa batas, tetap efisien dari tim kecil hingga enterprise.</p>
+                    <p class="why-text">Model lisensi fleksibel untuk tim lintas departemen. Akses tanpa batas, tetap
+                        efisien dari tim kecil hingga enterprise.</p>
                 </div>
                 <div class="why-card">
                     <div class="why-icon">🛡️</div>
                     <div class="why-title">Secure & Protected</div>
-                    <p class="why-text">Keamanan berlapis dengan kontrol peran, audit trail, dan enkripsi yang menjaga data penting tetap aman.</p>
+                    <p class="why-text">Keamanan berlapis dengan kontrol peran, audit trail, dan enkripsi yang menjaga
+                        data penting tetap aman.</p>
                 </div>
                 <div class="why-card">
                     <div class="why-icon">☁️</div>
                     <div class="why-title">Cloud Deployment</div>
-                    <p class="why-text">Siap cloud maupun on‑premise. Implementasi cepat dengan biaya terukur dan dukungan skalabilitas jangka panjang.</p>
+                    <p class="why-text">Siap cloud maupun on‑premise. Implementasi cepat dengan biaya terukur dan
+                        dukungan skalabilitas jangka panjang.</p>
                 </div>
             </div>
         </section>
@@ -973,7 +1053,8 @@
             <div class="container cta">
                 <h2>Hubungi Kami</h2>
                 <p>Kami siap membantu merancang solusi yang tepat untuk bisnis Anda.</p>
-                <a class="btn btn-primary" href="https://wa.me/6285931415505" target="_blank" rel="noopener">Konsultasi
+                <a class="btn btn-primary" href="https://wa.me/6285931415505" target="_blank"
+                    rel="noopener">Konsultasi
                     Sekarang</a>
             </div>
         </section>
@@ -1198,20 +1279,25 @@
                 if (updateUrl) {
                     const url = new URL(window.location.href);
                     url.searchParams.set('svc', key);
-                    history.replaceState(null, '', `${url.pathname}?${url.searchParams.toString()}#service-section`);
+                    history.replaceState(null, '',
+                        `${url.pathname}?${url.searchParams.toString()}#service-section`);
                 }
             }
 
             cards.forEach(card => {
                 card.addEventListener('click', () => {
-                    activateService(card.dataset.key, { updateUrl: true });
+                    activateService(card.dataset.key, {
+                        updateUrl: true
+                    });
                 });
             });
 
             const params = new URLSearchParams(window.location.search);
             const initialKey = params.get('svc') || 'erp';
             // Jangan ubah URL saat pertama kali render, agar tetap di root ("/") bila tanpa query.
-            activateService(initialKey, { updateUrl: false });
+            activateService(initialKey, {
+                updateUrl: false
+            });
 
             // Navigasi panah kiri/kanan
             const leftBtn = document.querySelector('.scroll-btn.left');
@@ -1227,10 +1313,16 @@
 
             if (leftBtn && rightBtn && container) {
                 leftBtn.addEventListener('click', () => {
-                    container.scrollBy({ left: -step, behavior: 'smooth' });
+                    container.scrollBy({
+                        left: -step,
+                        behavior: 'smooth'
+                    });
                 });
                 rightBtn.addEventListener('click', () => {
-                    container.scrollBy({ left: step, behavior: 'smooth' });
+                    container.scrollBy({
+                        left: step,
+                        behavior: 'smooth'
+                    });
                 });
                 container.addEventListener('scroll', updateArrowState);
             }

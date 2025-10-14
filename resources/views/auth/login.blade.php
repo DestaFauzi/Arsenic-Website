@@ -32,9 +32,12 @@
                 <div class="card">
                     <h2 class="section-title">Login</h2>
                     <p class="muted" style="text-align:center;margin-bottom:18px">Akses demo gratis untuk mencoba fitur utama.</p>
-                    <form class="form" action="#" method="post">
-                        <input class="input" type="email" placeholder="Email" />
-                        <input class="input" type="password" placeholder="Password" />
+                    <form class="form" action="{{ route('login.post') }}" method="post">
+                        @csrf
+                        <input class="input" type="email" name="email" value="{{ old('email') }}" placeholder="Email" required />
+                        @error('email')<div class="muted" style="color:#ef4444">{{ $message }}</div>@enderror
+                        <input class="input" type="password" name="password" placeholder="Password" required />
+                        @error('password')<div class="muted" style="color:#ef4444">{{ $message }}</div>@enderror
                         <div class="actions">
                             <button type="submit" class="btn">
                                 Login
@@ -43,7 +46,7 @@
                             <a href="{{ url('/register') }}" class="muted">Belum punya akun? Register</a>
                         </div>
                     </form>
-                    <div class="note muted">Tidak perlu autentikasi sebenarnya — tampilan demo.</div>
+                    <div class="note muted">Masuk untuk akses dashboard internal.</div>
                 </div>
             </div>
         </section>

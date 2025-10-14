@@ -1,0 +1,21 @@
+<aside class="sidebar">
+    <div class="brand">
+        <img src="{{ route('assets.logo.header') }}" alt="Logo" style="height:28px;"> Arsenic Project
+    </div>
+    <nav>
+        @canp('dashboard.view')
+        <a href="{{ route('dashboard') }}">Dashboard</a>
+        @endcanp
+
+        <div class="muted" style="margin:10px 8px 6px; font-size:12px; text-transform:uppercase; letter-spacing:.06em;">Setting</div>
+        @canp('permissions.manage')
+        <a href="{{ route('permissions.index') }}">Permissions</a>
+        @endcanp
+        @canp('roles.index')
+        <a href="{{ route('roles.index') }}">Roles</a>
+        @endcanp
+        @canp('users.index')
+        <a href="{{ route('users.index') }}">Users</a>
+        @endcanp
+    </nav>
+</aside>

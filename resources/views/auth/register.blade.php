@@ -32,10 +32,15 @@
                 <div class="card">
                     <h2 class="section-title">Register</h2>
                     <p class="muted" style="text-align:center;margin-bottom:18px">Daftar untuk mencoba demo gratis sebelum implementasi.</p>
-                    <form class="form" action="#" method="post">
-                        <input class="input" type="text" placeholder="Nama" />
-                        <input class="input" type="email" placeholder="Email" />
-                        <input class="input" type="password" placeholder="Password" />
+                    <form class="form" action="{{ route('register.post') }}" method="post">
+                        @csrf
+                        <input class="input" type="text" name="name" value="{{ old('name') }}" placeholder="Nama" required />
+                        @error('name')<div class="muted" style="color:#ef4444">{{ $message }}</div>@enderror
+                        <input class="input" type="email" name="email" value="{{ old('email') }}" placeholder="Email" required />
+                        @error('email')<div class="muted" style="color:#ef4444">{{ $message }}</div>@enderror
+                        <input class="input" type="password" name="password" placeholder="Password" required />
+                        @error('password')<div class="muted" style="color:#ef4444">{{ $message }}</div>@enderror
+                        <input class="input" type="password" name="password_confirmation" placeholder="Konfirmasi Password" required />
                         <div class="actions">
                             <button type="submit" class="btn">
                                 Register
@@ -44,7 +49,7 @@
                             <a href="{{ url('/login') }}" class="muted">Sudah punya akun? Login</a>
                         </div>
                     </form>
-                    <div class="note muted">Ini adalah tampilan statis untuk keperluan preview.</div>
+                    <div class="note muted">Daftar untuk membuat akun internal.</div>
                 </div>
             </div>
         </section>

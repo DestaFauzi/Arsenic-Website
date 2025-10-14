@@ -1,6 +1,10 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\AuthController;
+use App\Http\Controllers\RoleController;
+use App\Http\Controllers\UserController;
+use App\Http\Controllers\PermissionController;
 use Illuminate\Support\Facades\Storage;
 
 Route::get('/', function () {
@@ -16,14 +20,33 @@ Route::get('/tentang', function () {
     return view('about.index');
 });
 
-// Auth preview pages (static views)
-Route::get('/login', function () {
-    return view('auth.login');
-})->name('login');
+// Auth pages and actions
+Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
+Route::post('/login', [AuthController::class, 'login'])->name('login.post');
+Route::get('/register', [AuthController::class, 'showRegister'])->name('register');
+Route::post('/register', [AuthController::class, 'register'])->name('register.post');
+Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
-Route::get('/register', function () {
-    return view('auth.register');
-})->name('register');
+// Protected area
+Route::middleware('auth')->group(function () {
+    Route::get('/dashboard', function () {
+        return view('dashboard.index');
+    })->name('dashboard')->middleware('permission:dashboard.view');
+
+    // CRUD Roles
+    Route::resource('roles', RoleController::class)->middleware([
+        'permission:roles.index'
+    ]);
+
+    // CRUD Users
+    Route::resource('users', UserController::class)->middleware([
+        'permission:users.index'
+    ]);
+
+    // Permissions management
+    Route::get('permissions', [PermissionController::class, 'index'])->name('permissions.index')->middleware('permission:permissions.manage');
+    Route::post('permissions/assign', [PermissionController::class, 'assign'])->name('permissions.assign')->middleware('permission:permissions.manage');
+});
 
 // Serve hero image from storage without requiring storage:link
 Route::get('/assets/home-image', function () {
