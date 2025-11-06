@@ -5,6 +5,7 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\RoleController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\PermissionController;
+use App\Http\Controllers\BlogSettingsController;
 use Illuminate\Support\Facades\Storage;
 
 Route::get('/', function () {
@@ -46,6 +47,10 @@ Route::middleware('auth')->group(function () {
     // Permissions management
     Route::get('permissions', [PermissionController::class, 'index'])->name('permissions.index')->middleware('permission:permissions.manage');
     Route::post('permissions/assign', [PermissionController::class, 'assign'])->name('permissions.assign')->middleware('permission:permissions.manage');
+
+    // Blog settings management
+    Route::get('blog/settings', [BlogSettingsController::class, 'edit'])->name('blog.settings.edit')->middleware('permission:blog.settings');
+    Route::post('blog/settings', [BlogSettingsController::class, 'update'])->name('blog.settings.update')->middleware('permission:blog.settings');
 });
 
 // Serve hero image from storage without requiring storage:link
