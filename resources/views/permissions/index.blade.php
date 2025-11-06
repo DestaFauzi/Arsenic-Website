@@ -1,32 +1,36 @@
 @extends('layout.global', ['title' => 'Permissions'])
 
 @section('content')
-<h1 style="margin:0 0 16px">Permissions</h1>
+<h1 class="section-title">Permissions</h1>
 <div class="card" style="padding:20px;">
-    <p class="muted">Kelola akses dengan memberi permissions ke setiap role.</p>
+    <p class="muted">Daftar permissions. Gunakan pencarian untuk menemukan item dengan cepat.</p>
 
-    <div style="display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px;">
-        @foreach($roles as $role)
-        <div class="card" style="padding:16px;">
-            <h3 style="margin:0 0 10px">{{ $role->name }} <span class="muted">({{ $role->slug }})</span></h3>
-            <form action="{{ route('permissions.assign') }}" method="POST" style="display:grid; gap:12px;">
-                @csrf
-                <input type="hidden" name="role_id" value="{{ $role->id }}" />
-                <div style="display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px;">
-                    @foreach($permissions as $perm)
-                        <label class="muted" style="display:flex; align-items:center; gap:8px;">
-                            <input type="checkbox" name="permission_ids[]" value="{{ $perm->id }}" {{ $role->permissions->contains('id', $perm->id) ? 'checked' : '' }} />
-                            {{ $perm->name }}
-                            <span style="font-size:12px; color:#6b7280">({{ $perm->slug }})</span>
-                        </label>
-                    @endforeach
-                </div>
-                <div>
-                    <button class="btn" type="submit">Simpan Permissions</button>
-                </div>
-            </form>
+    <div class="panel">
+        <div class="toolbar">
+            <input class="input" id="perm-search" type="text" placeholder="Cari permission...">
         </div>
-        @endforeach
+        <div class="scroll">
+            <div class="checklist">
+                @foreach($permissions as $perm)
+                    <div class="check" data-perm-item data-perm-text="{{ strtolower($perm->name.' '.$perm->slug) }}">
+                        <span>{{ $perm->name }}</span>
+                    </div>
+                @endforeach
+            </div>
+        </div>
     </div>
 </div>
+<script>
+    (function(){
+        const input = document.getElementById('perm-search');
+        if(!input) return;
+        input.addEventListener('input', function(e){
+            const q = e.target.value.toLowerCase();
+            document.querySelectorAll('[data-perm-item]').forEach(function(el){
+                const t = el.getAttribute('data-perm-text') || '';
+                el.style.display = t.includes(q) ? '' : 'none';
+            });
+        });
+    })();
+</script>
 @endsection

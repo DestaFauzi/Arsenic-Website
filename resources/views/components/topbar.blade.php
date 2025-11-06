@@ -1,5 +1,6 @@
 <header class="topbar">
-    <div>
+    <div style="display:flex; align-items:center; gap:8px;">
+        <button id="sidebar-toggle" class="btn ghost" type="button" aria-label="Toggle sidebar">☰</button>
         <span class="badge">Internal Panel</span>
     </div>
     <div style="display:flex; align-items:center; gap:12px;">
