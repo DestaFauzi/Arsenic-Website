@@ -24,6 +24,18 @@ class PermissionSeeder extends Seeder
             ['name' => 'Kelola Permissions', 'slug' => 'permissions.manage'],
             // Dashboard
             ['name' => 'Akses Dashboard', 'slug' => 'dashboard.view'],
+            // Blog Settings
+            ['name' => 'Kelola Pengaturan Blog', 'slug' => 'blog.settings'],
+            // Blog CRUD
+            ['name' => 'Lihat Blog', 'slug' => 'blog.index'],
+            ['name' => 'Tambah Blog', 'slug' => 'blog.create'],
+            ['name' => 'Edit Blog', 'slug' => 'blog.edit'],
+            ['name' => 'Hapus Blog', 'slug' => 'blog.delete'],
+            // Blog Categories CRUD
+            ['name' => 'Lihat Kategori Blog', 'slug' => 'blog.categories.index'],
+            ['name' => 'Tambah Kategori Blog', 'slug' => 'blog.categories.create'],
+            ['name' => 'Edit Kategori Blog', 'slug' => 'blog.categories.edit'],
+            ['name' => 'Hapus Kategori Blog', 'slug' => 'blog.categories.delete'],
         ];
 
         foreach ($permissions as $perm) {

@@ -16,8 +16,12 @@
         .section-title{text-align:center;font-weight:700;font-size:28px;letter-spacing:-.02em;margin-bottom:16px}
         .hero-about{background:linear-gradient(135deg, rgba(25,212,138,.08), rgba(25,212,138,.02));border:1px solid #eef2f7;border-radius:16px;padding:36px;text-align:center;box-shadow:var(--shadow)}
         .blog-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
-        .blog-card{border:1px solid #eef2f7;border-radius:var(--radius);padding:16px;background:#fff;box-shadow:var(--shadow);transition:transform .15s ease,box-shadow .15s ease}
-        .blog-card:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(17,24,39,.1)}
+        .blog-card{border:1px solid #eef2f7;border-radius:var(--radius);padding:0;background:#fff;box-shadow:var(--shadow);overflow:hidden}
+        .blog-card img{width:100%;height:150px;object-fit:cover;display:block}
+        .blog-card .body{padding:14px}
+        .blog-card .title{font-weight:600;margin-bottom:6px}
+        .blog-card .meta{font-size:12px;color:#6b7280;margin-bottom:8px}
+        .blog-card a{color:#111827;text-decoration:none}
     </style>
 </head>
 <body>
@@ -31,18 +35,22 @@
         </section>
         <section class="section">
             <div class="container blog-grid">
+                @forelse(($blogs ?? []) as $b)
                 <div class="blog-card">
-                    <strong>Meningkatkan Operasional Retail</strong>
-                    <p class="muted">Best practices POS modern.</p>
+                    <a href="{{ route('blog.public.show',$b->slug) }}">
+                        @if($b->image_filename)
+                            <img src="{{ route('assets.blog.image',$b->image_filename) }}" alt="{{ $b->title }}">
+                        @endif
+                        <div class="body">
+                            <div class="title">{{ $b->title }}</div>
+                            <div class="meta">{{ $b->author_name ?? 'Admin' }}@if($b->category) • {{ $b->category->name }} @endif</div>
+                            <p class="muted">{{ $b->excerpt ?? Str::limit(strip_tags($b->content), 90) }}</p>
+                        </div>
+                    </a>
                 </div>
-                <div class="blog-card">
-                    <strong>Memulai Transformasi Digital</strong>
-                    <p class="muted">Langkah awal yang praktis.</p>
-                </div>
-                <div class="blog-card">
-                    <strong>Integrasi Sistem Multi-Channel</strong>
-                    <p class="muted">Sinkronkan data dengan aman.</p>
-                </div>
+                @empty
+                    <div class="muted">Belum ada artikel.</div>
+                @endforelse
             </div>
         </section>
     </main>

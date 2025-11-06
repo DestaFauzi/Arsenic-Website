@@ -11,6 +11,15 @@
         @canp('permissions.manage')
         <a href="{{ route('permissions.index') }}">Permissions</a>
         @endcanp
+        @canp('blog.settings')
+        <a href="{{ route('blog.settings.edit') }}">Blog Settings</a>
+        @endcanp
+        @canp('blog.index')
+        <a href="{{ route('blogs.index') }}">Blogs</a>
+        @endcanp
+        @canp('blog.categories.index')
+        <a href="{{ route('blog.categories.index') }}">Blog Categories</a>
+        @endcanp
         @canp('roles.index')
         <a href="{{ route('roles.index') }}">Roles</a>
         @endcanp

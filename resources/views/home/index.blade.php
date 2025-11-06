@@ -1035,17 +1035,50 @@
         <!-- Blog -->
         <section class="section" id="blog">
             <h2 class="section-title">Blog</h2>
+            @php
+                $categories = ($blogSettings && is_array($blogSettings->categories)) ? $blogSettings->categories : [];
+                $trending = ($blogSettings && is_array($blogSettings->trending)) ? $blogSettings->trending : [];
+                $authors = ($blogSettings && is_array($blogSettings->authors)) ? $blogSettings->authors : [];
+            @endphp
+
+            <div class="container" style="margin-bottom:12px;">
+                @if(count($categories))
+                    <div class="chip-group" aria-label="Kategori Blog">
+                        @foreach($categories as $cat)
+                            <span class="chip">{{ $cat }}</span>
+                        @endforeach
+                    </div>
+                @endif
+            </div>
+
             <div class="container blog-list">
-                <div class="blog-item"><strong>Meningkatkan Operasional Retail</strong>
-                    <p class="muted">Best practices POS modern.</p>
-                </div>
-                <div class="blog-item"><strong>Memulai Transformasi Digital</strong>
-                    <p class="muted">Langkah awal yang praktis.</p>
-                </div>
-                <div class="blog-item"><strong>Integrasi Sistem Multi-Channel</strong>
-                    <p class="muted">Sinkronkan data dengan aman.</p>
+                @forelse($trending as $title)
+                    <div class="blog-item"><strong>{{ $title }}</strong>
+                        <p class="muted">Trending</p>
+                    </div>
+                @empty
+                    <div class="blog-item"><strong>Belum ada konten</strong>
+                        <p class="muted">Isi Top Trend di pengaturan internal.</p>
+                    </div>
+                @endforelse
+            </div>
+
+            @if(count($authors))
+            <div class="container" style="margin-top:12px;">
+                <div class="chip-group" aria-label="Penulis Blog">
+                    @foreach($authors as $au)
+                        <span class="chip muted">{{ $au }}</span>
+                    @endforeach
                 </div>
             </div>
+            @endif
+
+            <style>
+            .blog-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+            .blog-item { background:#fff; border:1px solid #e5e7eb; border-radius: 12px; padding: 14px; box-shadow: var(--shadow); }
+            .chip-group { display:flex; gap:10px; flex-wrap:wrap; }
+            .chip { display:inline-block; padding:6px 10px; border:1px solid #e5e7eb; border-radius:999px; background:#fff; }
+            </style>
         </section>
 
         <!-- Hubungi Kami -->
