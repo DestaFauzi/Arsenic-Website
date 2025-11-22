@@ -8,9 +8,9 @@
             </div>
         </a>
         <nav class="menu">
-            <a href="{{ url('/blog') }}">Blog</a>
+            {{-- <a href="{{ url('/blog') }}">Blog</a> --}}
             <div class="mega" aria-haspopup="true">
-                <a href="{{ url('/#service-section') }}" class="mega-toggle">Solusi</a>
+                <a href="{{ url('/#service-section') }}" class="mega-toggle">Solutions</a>
                 <div class="mega-menu" role="menu">
                     <div class="mega-left">
                         <button class="mega-cat active" data-cat="operasional" type="button">
@@ -150,8 +150,9 @@
                     </div>
                 </div>
             </div>
+            <a href="{{ url('/tentang') }}">Our Portofolio</a>
             <a href="{{ url('/tentang') }}">Tentang Kami</a>
-            <a href="{{ url('/#informasi') }}">Informasi Bisnis</a>
+            {{-- <a href="{{ url('/#informasi') }}">Informasi Bisnis</a> --}}
         </nav>
         <div class="actions">
             <a class="btn btn-primary" href="https://wa.me/6285931415505" target="_blank"

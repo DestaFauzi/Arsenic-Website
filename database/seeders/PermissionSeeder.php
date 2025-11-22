@@ -36,6 +36,11 @@ class PermissionSeeder extends Seeder
             ['name' => 'Tambah Kategori Blog', 'slug' => 'blog.categories.create'],
             ['name' => 'Edit Kategori Blog', 'slug' => 'blog.categories.edit'],
             ['name' => 'Hapus Kategori Blog', 'slug' => 'blog.categories.delete'],
+            // Services CRUD
+            ['name' => 'Lihat Services', 'slug' => 'services.index'],
+            ['name' => 'Tambah Service', 'slug' => 'services.create'],
+            ['name' => 'Edit Service', 'slug' => 'services.edit'],
+            ['name' => 'Hapus Service', 'slug' => 'services.delete'],
         ];
 
         foreach ($permissions as $perm) {

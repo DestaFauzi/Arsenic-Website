@@ -20,6 +20,9 @@
         @canp('blog.categories.index')
         <a href="{{ route('blog.categories.index') }}">Blog Categories</a>
         @endcanp
+        @canp('services.index')
+        <a href="{{ route('services.index') }}">Services</a>
+        @endcanp
         @canp('roles.index')
         <a href="{{ route('roles.index') }}">Roles</a>
         @endcanp

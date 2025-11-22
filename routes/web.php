@@ -9,13 +9,16 @@ use App\Http\Controllers\BlogSettingsController;
 use App\Http\Controllers\BlogController;
 use App\Http\Controllers\BlogCategoryController;
 use App\Http\Controllers\EditorUploadController;
+use App\Http\Controllers\ServiceController;
 use Illuminate\Support\Facades\Storage;
 use App\Models\BlogSetting;
 
 Route::get('/', function () {
     $blogSettings = BlogSetting::first();
+    $services = \App\Models\Service::where('is_active', true)->orderBy('order')->orderBy('name')->get();
     return view('home.index', [
         'blogSettings' => $blogSettings,
+        'services' => $services,
     ]);
 });
 
@@ -76,6 +79,14 @@ Route::middleware('auth')->group(function () {
     Route::get('blog-categories/{category}/edit', [BlogCategoryController::class, 'edit'])->name('blog.categories.edit')->middleware('permission:blog.categories.edit');
     Route::put('blog-categories/{category}', [BlogCategoryController::class, 'update'])->name('blog.categories.update')->middleware('permission:blog.categories.edit');
     Route::delete('blog-categories/{category}', [BlogCategoryController::class, 'destroy'])->name('blog.categories.destroy')->middleware('permission:blog.categories.delete');
+
+    // Services CRUD (admin)
+    Route::get('services', [ServiceController::class, 'index'])->name('services.index')->middleware('permission:services.index');
+    Route::get('services/create', [ServiceController::class, 'create'])->name('services.create')->middleware('permission:services.create');
+    Route::post('services', [ServiceController::class, 'store'])->name('services.store')->middleware('permission:services.create');
+    Route::get('services/{service}/edit', [ServiceController::class, 'edit'])->name('services.edit')->middleware('permission:services.edit');
+    Route::put('services/{service}', [ServiceController::class, 'update'])->name('services.update')->middleware('permission:services.edit');
+    Route::delete('services/{service}', [ServiceController::class, 'destroy'])->name('services.destroy')->middleware('permission:services.delete');
 });
 
 // Serve hero image from storage without requiring storage:link

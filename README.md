@@ -1,4 +1,91 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="240" alt="Laravel Logo"></a></p>
+
+# Arsenic Website
+
+Proyek Laravel untuk website Arsenic Project yang mencakup halaman publik, area admin dengan manajemen pengguna/role/permission, serta fitur blog lengkap dengan kategori dan editor konten kaya (CKEditor) termasuk upload gambar.
+
+## Fitur Utama
+
+-   Blog publik: daftar artikel (`/blog`) dan halaman detail berdasarkan `slug`.
+-   CRUD Blog di admin dengan gambar sampul, status publikasi, dan konten HTML.
+-   CRUD Kategori Blog sebagai sub-menu admin.
+-   Editor konten CKEditor (bold, italic, heading, list, quote, table, link, source).
+-   Upload gambar langsung dari CKEditor, disajikan melalui route aset tanpa `storage:link`.
+-   Pengaturan Blog (judul, deskripsi, gambar) untuk section di beranda.
+-   Manajemen Role, User, dan Permission berbasis slug.
+
+## Prasyarat
+
+-   PHP 8.2+, Composer, dan ekstensi standar Laravel.
+-   Database MySQL/PostgreSQL yang sudah dikonfigurasi di `.env`.
+
+## Instalasi & Setup
+
+-   Salin env contoh: `cp env.example .env`
+-   Instal dependency: `composer install`
+-   Generate app key: `php artisan key:generate`
+-   Konfigurasi database di `.env` (DB_HOST, DB_DATABASE, DB_USERNAME, DB_PASSWORD)
+-   Jalankan migrasi: `php artisan migrate`
+-   Seed data dasar: `php artisan db:seed`
+    -   Seeder default akan menjalankan `PermissionSeeder`, `SuperAdminSeeder`, dan `BlogSettingsSeeder`.
+
+## Menjalankan Aplikasi
+
+-   Via Laravel dev server: `php artisan serve`
+-   Atau gunakan Laragon/Nginx lokal sesuai preferensi.
+
+## Akun Super Admin (Seeder)
+
+-   Email: `admin@arsenicproject.com`
+-   Password: `password`
+-   Role: `SuperAdmin` dengan semua permission disematkan.
+
+## Manajemen Blog (Admin)
+
+-   Daftar blog: `GET /blogs` (permission `blog.index`)
+-   Buat blog: `GET /blogs/create` + `POST /blogs` (permission `blog.create`)
+-   Edit blog: `GET /blogs/{blog}/edit` + `PUT /blogs/{blog}` (permission `blog.edit`)
+-   Hapus blog: `DELETE /blogs/{blog}` (permission `blog.delete`)
+-   Konten menggunakan CKEditor di form admin. Gambar sampul disajikan via route aset.
+
+## Kategori Blog (Admin)
+
+-   Daftar kategori: `GET /blog-categories` (permission `blog.categories.index`)
+-   Buat kategori: `GET /blog-categories/create` + `POST /blog-categories` (permission `blog.categories.create`)
+-   Edit kategori: `GET /blog-categories/{category}/edit` + `PUT /blog-categories/{category}` (permission `blog.categories.edit`)
+-   Hapus kategori: `DELETE /blog-categories/{category}` (permission `blog.categories.delete`)
+
+## Upload Gambar Konten (CKEditor)
+
+-   Endpoint upload: `POST /uploads/ckeditor` (hanya untuk user login)
+-   Penyimpanan: `storage/app/public/image/blog-content/`
+-   Penyajian gambar (publik): `GET /assets/blog-content-image/{filename}`
+-   CKEditor otomatis menyisipkan URL gambar setelah upload berhasil.
+
+## Rute Penting (Publik)
+
+-   Beranda: `GET /`
+-   Blog: `GET /blog`
+-   Detail Blog: `GET /blog/{slug}`
+-   Aset gambar sampul blog: `GET /assets/blog-image/{filename}`
+-   Aset gambar konten blog (CKEditor): `GET /assets/blog-content-image/{filename}`
+-   Logo: `GET /assets/logo`, `GET /assets/logo-header`, `GET /assets/logo-footer`
+
+## Permission yang Digunakan
+
+-   Users: `users.index`, `users.create`, `users.edit`, `users.delete`
+-   Roles: `roles.index`, `roles.create`, `roles.edit`, `roles.delete`
+-   Permissions: `permissions.manage`
+-   Dashboard: `dashboard.view`
+-   Blog Settings: `blog.settings`
+-   Blog: `blog.index`, `blog.create`, `blog.edit`, `blog.delete`
+-   Blog Categories: `blog.categories.index`, `blog.categories.create`, `blog.categories.edit`, `blog.categories.delete`
+
+## Catatan
+
+-   Tidak perlu `php artisan storage:link` untuk gambar blog; file disajikan via route aset.
+-   Jika ingin mengubah toolbar CKEditor (misal menambah tombol Heading/Code), sesuaikan inisialisasi di view `resources/views/blog/admin/create.blade.php` dan `edit.blade.php`.
+-   Pastikan permission sesuai kebutuhan role Anda agar menu admin tampil lengkap.
 
 <p align="center">
 <a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
@@ -11,13 +98,13 @@
 
 Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+-   [Simple, fast routing engine](https://laravel.com/docs/routing).
+-   [Powerful dependency injection container](https://laravel.com/docs/container).
+-   Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
+-   Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
+-   Database agnostic [schema migrations](https://laravel.com/docs/migrations).
+-   [Robust background job processing](https://laravel.com/docs/queues).
+-   [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
 
 Laravel is accessible, powerful, and provides tools required for large, robust applications.
 
@@ -35,14 +122,14 @@ We would like to extend our thanks to the following sponsors for funding Laravel
 
 ### Premium Partners
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+-   **[Vehikl](https://vehikl.com)**
+-   **[Tighten Co.](https://tighten.co)**
+-   **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
+-   **[64 Robots](https://64robots.com)**
+-   **[Curotec](https://www.curotec.com/services/technologies/laravel)**
+-   **[DevSquad](https://devsquad.com/hire-laravel-developers)**
+-   **[Redberry](https://redberry.international/laravel-development)**
+-   **[Active Logic](https://activelogic.com)**
 
 ## Contributing
 

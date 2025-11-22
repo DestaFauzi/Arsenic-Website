@@ -460,17 +460,20 @@
             padding: 16px;
             text-align: left;
             background: #fff;
-            box-shadow: 0 12px 26px rgba(17,24,39,0.10);
+            box-shadow: 0 12px 26px rgba(17, 24, 39, 0.10);
             overflow: hidden;
             /* bentuk elegan: potongan kecil di sudut kiri bawah */
             clip-path: polygon(0 0, 100% 0, 100% 100%, 18px 100%, 0 calc(100% - 18px));
         }
+
         .step::after {
             content: "";
             position: absolute;
-            bottom: -20px; right: -20px;
-            width: 120px; height: 120px;
-            background: radial-gradient(40px 40px at 80px 80px, rgba(25,212,138,0.14), rgba(25,212,138,0) 60%);
+            bottom: -20px;
+            right: -20px;
+            width: 120px;
+            height: 120px;
+            background: radial-gradient(40px 40px at 80px 80px, rgba(25, 212, 138, 0.14), rgba(25, 212, 138, 0) 60%);
             pointer-events: none;
         }
 
@@ -742,13 +745,16 @@
             /* bentuk unik: sudut kanan atas terpotong halus */
             clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 0 100%);
         }
+
         .why-card::before {
             content: "";
             position: absolute;
-            top: -28px; left: -28px;
-            width: 140px; height: 140px;
+            top: -28px;
+            left: -28px;
+            width: 140px;
+            height: 140px;
             border-radius: 50%;
-            background: radial-gradient(56px 56px at 56px 56px, rgba(25,212,138,0.18), rgba(25,212,138,0) 60%);
+            background: radial-gradient(56px 56px at 56px 56px, rgba(25, 212, 138, 0.18), rgba(25, 212, 138, 0) 60%);
             pointer-events: none;
         }
 
@@ -871,90 +877,32 @@
             <div class="container services-wrap">
                 <button class="scroll-btn left" aria-label="Scroll left">‹</button>
                 <div class="services-scroll" id="servicesScroll">
-                    <div class="service-card" data-key="pos">
-                        <div class="service-icon">💳</div>
-                        <div class="service-title">Point of Sale</div>
+                    @php($items = isset($services) ? $services : collect())
+                    @foreach($items as $svc)
+                    <div class="service-card" data-key="{{ $svc->slug }}">
+                        <div class="service-icon">{{ $svc->icon }}</div>
+                        <div class="service-title">{{ $svc->name }}</div>
                     </div>
-                    <div class="service-card" data-key="inventory">
-                        <div class="service-icon">📦</div>
-                        <div class="service-title">Inventory Management System</div>
-                    </div>
-                    <div class="service-card" data-key="crm">
-                        <div class="service-icon">👥</div>
-                        <div class="service-title">Customer Relationship Management</div>
-                    </div>
-                    <div class="service-card" data-key="finance">
-                        <div class="service-icon">📈</div>
-                        <div class="service-title">Finance Budgeting Management System</div>
-                    </div>
-                    <div class="service-card" data-key="fleet">
-                        <div class="service-icon">⚙️</div>
-                        <div class="service-title">Fleet Management System</div>
-                    </div>
-                    <div class="service-card" data-key="erp">
-                        <div class="service-icon">🧩</div>
-                        <div class="service-title">Enterprise Resource Planning (ERP)</div>
-                    </div>
-                    <div class="service-card" data-key="hris">
-                        <div class="service-icon">🧑‍💼</div>
-                        <div class="service-title">Human Resource Information System</div>
-                    </div>
-                    <div class="service-card" data-key="wms">
-                        <div class="service-icon">🏬</div>
-                        <div class="service-title">Warehouse Management System</div>
-                    </div>
-                    <div class="service-card" data-key="procurement">
-                        <div class="service-icon">🛒</div>
-                        <div class="service-title">Procurement System</div>
-                    </div>
-                    <div class="service-card" data-key="lms">
-                        <div class="service-icon">🎓</div>
-                        <div class="service-title">Learning Management System</div>
-                    </div>
-                    <div class="service-card" data-key="sis">
-                        <div class="service-icon">🏫</div>
-                        <div class="service-title">Student Information System</div>
-                    </div>
-                    <div class="service-card" data-key="elearning">
-                        <div class="service-icon">💻</div>
-                        <div class="service-title">E-Learning Platform</div>
-                    </div>
-                    <div class="service-card" data-key="ecommerce">
-                        <div class="service-icon">🛍️</div>
-                        <div class="service-title">Sistem E-Commerce & Retail</div>
-                    </div>
-                    <div class="service-card" data-key="pms">
-                        <div class="service-icon">🗂️</div>
-                        <div class="service-title">Project Management System</div>
-                    </div>
-                    <div class="service-card" data-key="simda">
-                        <div class="service-icon">🏛️</div>
-                        <div class="service-title">Sistem Informasi Manajemen Daerah</div>
-                    </div>
-                    <div class="service-card" data-key="sipd">
-                        <div class="service-icon">🏢</div>
-                        <div class="service-title">Sistem Informasi Pemerintahan Daerah</div>
-                    </div>
-                    <div class="service-card" data-key="booking">
-                        <div class="service-icon">📅</div>
-                        <div class="service-title">Booking System</div>
-                    </div>
-                    <div class="service-card" data-key="membership">
-                        <div class="service-icon">🎟️</div>
-                        <div class="service-title">Membership System</div>
-                    </div>
+                    @endforeach
                 </div>
                 <button class="scroll-btn right" aria-label="Scroll right">›</button>
             </div>
             <div class="container" style="margin-top: 18px;">
                 <div class="solution-pane">
-                    <h3 class="solution-title">Enterprise Resource Planning (ERP)</h3>
-                    <p class="solution-desc">Platform terintegrasi untuk menyatukan proses inti bisnis.</p>
+                    @php($firstSvc = isset($services) && count($services) ? $services->first() : null)
+                    <h3 class="solution-title">{{ $firstSvc?->name ?? 'Enterprise Resource Planning (ERP)' }}</h3>
+                    <p class="solution-desc">{{ $firstSvc?->description ?? 'Platform terintegrasi untuk menyatukan proses inti bisnis.' }}</p>
                     <ul class="solution-list">
-                        <li>Integrasi modul keuangan, persediaan, penjualan, SDM</li>
-                        <li>Single source of truth & otomatisasi proses</li>
-                        <li>Workflow approval & audit trail</li>
-                        <li>Dashboard eksekutif & KPI lintas departemen</li>
+                        @if($firstSvc && is_array($firstSvc->features))
+                            @foreach($firstSvc->features as $f)
+                                <li>{{ $f }}</li>
+                            @endforeach
+                        @else
+                            <li>Integrasi modul keuangan, persediaan, penjualan, SDM</li>
+                            <li>Single source of truth & otomatisasi proses</li>
+                            <li>Workflow approval & audit trail</li>
+                            <li>Dashboard eksekutif & KPI lintas departemen</li>
+                        @endif
                     </ul>
                     <div class="solution-cta">
                         <a class="btn btn-primary" href="https://wa.me/6285931415505" target="_blank"
@@ -975,7 +923,7 @@
 
 
         <!-- Alur Kerja -->
-        <section class="section" id="alur-kerja">
+        {{-- <section class="section" id="alur-kerja">
             <h2 class="section-title">Alur Kerja</h2>
             <div class="container steps">
                 <div class="step">
@@ -999,7 +947,7 @@
                     <div class="muted">Monitoring & scale</div>
                 </div>
             </div>
-        </section>
+        </section> --}}
 
         <!-- Mengapa Harus Arsenic Project -->
         <section class="section" id="mengapa">
@@ -1033,18 +981,18 @@
         </section>
 
         <!-- Blog -->
-        <section class="section" id="blog">
+        {{-- <section class="section" id="blog">
             <h2 class="section-title">Blog</h2>
             @php
-                $categories = ($blogSettings && is_array($blogSettings->categories)) ? $blogSettings->categories : [];
-                $trending = ($blogSettings && is_array($blogSettings->trending)) ? $blogSettings->trending : [];
-                $authors = ($blogSettings && is_array($blogSettings->authors)) ? $blogSettings->authors : [];
+                $categories = $blogSettings && is_array($blogSettings->categories) ? $blogSettings->categories : [];
+                $trending = $blogSettings && is_array($blogSettings->trending) ? $blogSettings->trending : [];
+                $authors = $blogSettings && is_array($blogSettings->authors) ? $blogSettings->authors : [];
             @endphp
 
             <div class="container" style="margin-bottom:12px;">
-                @if(count($categories))
+                @if (count($categories))
                     <div class="chip-group" aria-label="Kategori Blog">
-                        @foreach($categories as $cat)
+                        @foreach ($categories as $cat)
                             <span class="chip">{{ $cat }}</span>
                         @endforeach
                     </div>
@@ -1063,23 +1011,46 @@
                 @endforelse
             </div>
 
-            @if(count($authors))
-            <div class="container" style="margin-top:12px;">
-                <div class="chip-group" aria-label="Penulis Blog">
-                    @foreach($authors as $au)
-                        <span class="chip muted">{{ $au }}</span>
-                    @endforeach
+            @if (count($authors))
+                <div class="container" style="margin-top:12px;">
+                    <div class="chip-group" aria-label="Penulis Blog">
+                        @foreach ($authors as $au)
+                            <span class="chip muted">{{ $au }}</span>
+                        @endforeach
+                    </div>
                 </div>
-            </div>
             @endif
 
             <style>
-            .blog-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
-            .blog-item { background:#fff; border:1px solid #e5e7eb; border-radius: 12px; padding: 14px; box-shadow: var(--shadow); }
-            .chip-group { display:flex; gap:10px; flex-wrap:wrap; }
-            .chip { display:inline-block; padding:6px 10px; border:1px solid #e5e7eb; border-radius:999px; background:#fff; }
+                .blog-list {
+                    display: grid;
+                    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+                    gap: 16px;
+                }
+
+                .blog-item {
+                    background: #fff;
+                    border: 1px solid #e5e7eb;
+                    border-radius: 12px;
+                    padding: 14px;
+                    box-shadow: var(--shadow);
+                }
+
+                .chip-group {
+                    display: flex;
+                    gap: 10px;
+                    flex-wrap: wrap;
+                }
+
+                .chip {
+                    display: inline-block;
+                    padding: 6px 10px;
+                    border: 1px solid #e5e7eb;
+                    border-radius: 999px;
+                    background: #fff;
+                }
             </style>
-        </section>
+        </section> --}}
 
         <!-- Hubungi Kami -->
         <section class="section" id="hubungi">
@@ -1095,188 +1066,23 @@
 
     <script>
         document.addEventListener('DOMContentLoaded', function() {
-            const details = {
-                pos: {
-                    title: 'Point of Sale (POS)',
-                    desc: 'Sistem kasir cepat untuk operasional retail & F&B.',
-                    features: [
-                        'Penjualan cepat dengan barcode/shortcut',
-                        'Stok realtime, notifikasi low-stock',
-                        'Struk cetak & e-receipt',
-                        'Laporan harian/mingguan, multi-cabang'
-                    ]
-                },
-                inventory: {
-                    title: 'Inventory Management System',
-                    desc: 'Pelacakan persediaan multi-gudang yang akurat dan efisien.',
-                    features: [
-                        'SKU, lokasi gudang, dan stock opname',
-                        'Batch/expiry dan kontrol kualitas',
-                        'Reorder point otomatis',
-                        'Integrasi POS dan e-commerce'
-                    ]
-                },
-                crm: {
-                    title: 'Customer Relationship Management',
-                    desc: 'Kelola interaksi pelanggan untuk meningkatkan retensi dan penjualan.',
-                    features: [
-                        'Segmentasi pelanggan & profil 360°',
-                        'Riwayat interaksi, ticketing, follow-up',
-                        'Kampanye & notifikasi terjadwal',
-                        'Analitik loyalitas & retensi'
-                    ]
-                },
-                finance: {
-                    title: 'Finance Budgeting Management System',
-                    desc: 'Perencanaan anggaran dan kontrol biaya yang terukur.',
-                    features: [
-                        'Anggaran per departemen/proyek',
-                        'Pencatatan pemasukan & pengeluaran',
-                        'Forecast arus kas',
-                        'Laporan keuangan ringkas'
-                    ]
-                },
-                fleet: {
-                    title: 'Fleet Management System',
-                    desc: 'Pengelolaan armada kendaraan yang aman dan efisien.',
-                    features: [
-                        'Data kendaraan & jadwal servis',
-                        'Pelacakan rute & biaya operasional',
-                        'Manajemen pengemudi & perizinan',
-                        'Analitik pemakaian & optimasi'
-                    ]
-                },
-                erp: {
-                    title: 'Enterprise Resource Planning (ERP)',
-                    desc: 'Platform terintegrasi untuk menyatukan proses inti bisnis.',
-                    features: [
-                        'Integrasi modul keuangan, persediaan, penjualan, SDM',
-                        'Single source of truth & otomatisasi proses',
-                        'Workflow approval & audit trail',
-                        'Dashboard eksekutif & KPI lintas departemen'
-                    ]
-                },
-                hris: {
-                    title: 'Human Resource Information System',
-                    desc: 'Kelola data karyawan, kehadiran, payroll, dan penilaian.',
-                    features: [
-                        'Absensi & shift, cuti & lembur',
-                        'Payroll & BPJS, slip gaji digital',
-                        'Penilaian kinerja & kompetensi',
-                        'Self-service karyawan & notifikasi'
-                    ]
-                },
-                wms: {
-                    title: 'Warehouse Management System',
-                    desc: 'Operasi gudang yang efisien dan akurat.',
-                    features: [
-                        'Putaway, picking, packing',
-                        'Batch/lot & expiry',
-                        'Inventaris multi-lokasi',
-                        'Integrasi barcode/QR'
-                    ]
-                },
-                procurement: {
-                    title: 'Procurement System',
-                    desc: 'Pengadaan barang/jasa transparan dan terkontrol.',
-                    features: [
-                        'RFQ, PO, vendor management',
-                        'Approval berjenjang & kontrak',
-                        'Monitoring pengiriman & invoice',
-                        'Integrasi keuangan & persediaan'
-                    ]
-                },
-                lms: {
-                    title: 'Learning Management System',
-                    desc: 'Kelola materi, kelas, ujian, dan sertifikasi.',
-                    features: [
-                        'Kelas online & penjadwalan',
-                        'Materi multimedia & forum',
-                        'Ujian & penilaian otomatis',
-                        'Sertifikat & pelaporan'
-                    ]
-                },
-                sis: {
-                    title: 'Student Information System',
-                    desc: 'Administrasi data siswa, akademik, dan keuangan.',
-                    features: [
-                        'Data siswa & orang tua',
-                        'Nilai, rapor, & absensi',
-                        'Tagihan & pembayaran',
-                        'Integrasi LMS/E-learning'
-                    ]
-                },
-                elearning: {
-                    title: 'E-Learning Platform',
-                    desc: 'Platform pembelajaran digital mandiri interaktif.',
-                    features: [
-                        'Konten interaktif & kuis',
-                        'Progress tracking & gamification',
-                        'Diskusi & kolaborasi',
-                        'Akses multi-device'
-                    ]
-                },
-                ecommerce: {
-                    title: 'Sistem E-Commerce & Retail',
-                    desc: 'Jual-beli online terintegrasi dengan operasional toko.',
-                    features: [
-                        'Katalog & keranjang, pembayaran online',
-                        'Manajemen pesanan & pengiriman',
-                        'Promosi, voucher, & loyalti',
-                        'Integrasi POS & persediaan'
-                    ]
-                },
-                pms: {
-                    title: 'Project Management System (PMS)',
-                    desc: 'Perencanaan, eksekusi, dan monitoring proyek end-to-end.',
-                    features: [
-                        'Task & timeline, Gantt/Kanban',
-                        'Resource & anggaran proyek',
-                        'Risiko & issue tracking',
-                        'Laporan progres & kolaborasi tim'
-                    ]
-                },
-                simda: {
-                    title: 'Sistem Informasi Manajemen Daerah',
-                    desc: 'Pengelolaan data dan layanan di tingkat daerah.',
-                    features: [
-                        'Administrasi & perizinan daerah',
-                        'Pelaporan & transparansi',
-                        'Integrasi OPD & layanan publik',
-                        'Analitik kebijakan'
-                    ]
-                },
-                sipd: {
-                    title: 'Sistem Informasi Pemerintahan Daerah',
-                    desc: 'Mendukung tata kelola pemerintahan daerah terstandar.',
-                    features: [
-                        'Perencanaan & penganggaran',
-                        'Dokumentasi & arsip kebijakan',
-                        'Monitoring program & kegiatan',
-                        'Pelaporan kinerja'
-                    ]
-                },
-                booking: {
-                    title: 'Booking System',
-                    desc: 'Pemesanan layanan/jadwal dengan notifikasi otomatis.',
-                    features: [
-                        'Slot waktu & kapasitas',
-                        'Pembayaran & invoice',
-                        'Notifikasi & reminder',
-                        'Integrasi kalender'
-                    ]
-                },
-                membership: {
-                    title: 'Membership System',
-                    desc: 'Pengelolaan anggota, level, dan benefit keanggotaan.',
-                    features: [
-                        'Registrasi & verifikasi',
-                        'Level/benefit & poin reward',
-                        'Pembayaran & langganan',
-                        'Portal anggota & laporan'
-                    ]
-                }
-            };
+            const servicesData = @json(($services ?? collect())->map(function($s){
+                return [
+                    'slug' => $s->slug,
+                    'name' => $s->name,
+                    'desc' => $s->description,
+                    'features' => is_array($s->features) ? $s->features : [],
+                ];
+            }));
+
+            const details = {};
+            servicesData.forEach(s => {
+                details[s.slug] = {
+                    title: s.name,
+                    desc: s.desc || '',
+                    features: Array.isArray(s.features) ? s.features : []
+                };
+            });
 
             const pane = document.querySelector('.solution-pane');
             const titleEl = pane.querySelector('.solution-title');
@@ -1326,7 +1132,7 @@
             });
 
             const params = new URLSearchParams(window.location.search);
-            const initialKey = params.get('svc') || 'erp';
+            const initialKey = params.get('svc') || '{{ $firstSvc?->slug ?? 'erp' }}';
             // Jangan ubah URL saat pertama kali render, agar tetap di root ("/") bila tanpa query.
             activateService(initialKey, {
                 updateUrl: false
