@@ -990,7 +990,7 @@
             @endphp
 
             <div class="container" style="margin-bottom:12px;">
-                @if (count($categories))
+                @if (!empty($categories) && is_array($categories) && count($categories))
                     <div class="chip-group" aria-label="Kategori Blog">
                         @foreach ($categories as $cat)
                             <span class="chip">{{ $cat }}</span>
@@ -1011,7 +1011,7 @@
                 @endforelse
             </div>
 
-            @if (count($authors))
+            @if (!empty($authors) && is_array($authors) && count($authors))
                 <div class="container" style="margin-top:12px;">
                     <div class="chip-group" aria-label="Penulis Blog">
                         @foreach ($authors as $au)
@@ -1066,14 +1066,17 @@
 
     <script>
         document.addEventListener('DOMContentLoaded', function() {
-            const servicesData = @json(($services ?? collect())->map(function($s){
-                return [
-                    'slug' => $s->slug,
-                    'name' => $s->name,
-                    'desc' => $s->description,
-                    'features' => is_array($s->features) ? $s->features : [],
-                ];
-            }));
+            @php
+                $servicesData = ($services ?? collect())->map(function($s){
+                    return [
+                        'slug' => $s->slug,
+                        'name' => $s->name,
+                        'desc' => $s->description,
+                        'features' => is_array($s->features) ? $s->features : [],
+                    ];
+                })->values()->toArray();
+            @endphp
+            const servicesData = @json($servicesData);
 
             const details = {};
             servicesData.forEach(s => {
